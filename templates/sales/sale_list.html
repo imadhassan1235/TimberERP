@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Sales{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item"><a href="{% url "dashboard" %}">Dashboard</a></li><li class="breadcrumb-item active">Sales</li>{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h4><i class="bi bi-box-arrow-up me-2" style="color:#1565c0;"></i>Sales History</h4>
+    <a href="{% url "sale_add" %}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Add Sale</a>
+</div>
+<div class="form-card mb-3 py-2 px-3">
+    <div class="d-flex justify-content-between align-items-center">
+        <span class="text-muted small">{{ sales|length }} total entries</span>
+        <span class="fw-bold" style="color:#1565c0;">Total: Rs. {{ total|floatformat:0 }}</span>
+    </div>
+</div>
+<div class="data-table">
+    <table class="table table-hover" style="font-size:0.85rem;">
+        <thead><tr><th>#</th><th>Date</th><th>Buyer</th><th>Product</th><th>Qty</th><th>Size</th><th>Rate</th><th>Transport</th><th>Total Bill</th><th>Payment</th><th>Remaining</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for s in sales %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ s.date }}</td>
+            <td class="fw-semibold">{{ s.buyer.name }}</td>
+            <td>{{ s.product_name }}</td>
+            <td>{{ s.quantity }}</td>
+            <td>{{ s.size|default:"-" }}</td>
+            <td>{{ s.rate }}</td>
+            <td>{{ s.transport_cost }}</td>
+            <td class="fw-bold" style="color:#1565c0;">Rs.{{ s.total_bill }}</td>
+            <td><span class="badge {% if s.payment_method == "cash" %}bg-success{% elif s.payment_method == "credit" %}bg-warning text-dark{% else %}bg-info text-dark{% endif %}">{{ s.get_payment_method_display }}</span></td>
+            <td>{% if s.remaining_amount > 0 %}<span class="text-danger fw-bold">Rs.{{ s.remaining_amount }}</span>{% else %}-{% endif %}</td>
+            <td>
+                <a href="{% url "sale_edit" s.pk %}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                <a href="{% url "sale_delete" s.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="12" class="text-center text-muted py-4">No sales. <a href="{% url "sale_add" %}">Add one</a></td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

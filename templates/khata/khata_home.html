@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Khata / Ledger{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item"><a href="{% url "dashboard" %}">Dashboard</a></li><li class="breadcrumb-item active">Khata</li>{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h4><i class="bi bi-journal-text me-2"></i>Khata / Ledger</h4>
+    <div class="d-flex gap-2">
+        <a href="{% url "seller_khata_add" %}" class="btn btn-sm btn-outline-success">+ Seller Entry</a>
+        <a href="{% url "buyer_khata_add" %}" class="btn btn-sm btn-outline-primary">+ Buyer Entry</a>
+        <a href="{% url "worker_khata_add" %}" class="btn btn-sm btn-outline-danger">+ Worker Entry</a>
+    </div>
+</div>
+
+<!-- Seller Ledger -->
+<h6 class="fw-bold text-success mb-2 mt-1"><i class="bi bi-truck me-1"></i>Seller Balances</h6>
+<div class="data-table mb-4">
+    <table class="table table-hover mb-0">
+        <thead><tr><th>Seller</th><th>Total Given (Rs.)</th><th>Total Received (Rs.)</th><th>Balance (Rs.)</th></tr></thead>
+        <tbody>
+        {% for row in seller_summary %}
+        <tr>
+            <td class="fw-semibold">{{ row.seller.name }}</td>
+            <td class="text-danger">{{ row.given }}</td>
+            <td class="text-success">{{ row.received }}</td>
+            <td class="fw-bold {% if row.balance > 0 %}text-danger{% else %}text-success{% endif %}">{{ row.balance }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-center text-muted py-3">No seller ledger entries</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Buyer Ledger -->
+<h6 class="fw-bold mb-2" style="color:#1565c0;"><i class="bi bi-people me-1"></i>Buyer Balances</h6>
+<div class="data-table mb-4">
+    <table class="table table-hover mb-0">
+        <thead><tr><th>Buyer</th><th>Credit Given (Rs.)</th><th>Amount Received (Rs.)</th><th>Balance (Rs.)</th></tr></thead>
+        <tbody>
+        {% for row in buyer_summary %}
+        <tr>
+            <td class="fw-semibold">{{ row.buyer.name }}</td>
+            <td class="text-danger">{{ row.given }}</td>
+            <td class="text-success">{{ row.received }}</td>
+            <td class="fw-bold {% if row.balance > 0 %}text-danger{% else %}text-success{% endif %}">{{ row.balance }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-center text-muted py-3">No buyer ledger entries</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Worker Ledger -->
+<h6 class="fw-bold text-danger mb-2"><i class="bi bi-person-gear me-1"></i>Worker Payments</h6>
+<div class="data-table">
+    <table class="table table-hover mb-0">
+        <thead><tr><th>Worker</th><th>Total Paid (Rs.)</th></tr></thead>
+        <tbody>
+        {% for row in worker_summary %}
+        <tr>
+            <td class="fw-semibold">{{ row.worker.name }}</td>
+            <td class="fw-bold text-danger">{{ row.total_paid }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2" class="text-center text-muted py-3">No worker payment entries</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

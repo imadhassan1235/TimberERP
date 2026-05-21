@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item"><a href="{% url "sale_list" %}">Sales</a></li><li class="breadcrumb-item active">{{ title }}</li>{% endblock %}
+{% block content %}
+<div class="page-header"><h4><i class="bi bi-box-arrow-up me-2"></i>{{ title }}</h4></div>
+<div class="form-card" style="max-width:780px;">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-4"><label class="form-label">Date *</label>{{ form.date }}</div>
+            <div class="col-md-8"><label class="form-label">Buyer *</label>{{ form.buyer }}</div>
+            <div class="col-md-6"><label class="form-label">Product Name *</label>{{ form.product_name }}</div>
+            <div class="col-md-3"><label class="form-label">Size</label>{{ form.size }}</div>
+            <div class="col-md-3"><label class="form-label">Quantity *</label>{{ form.quantity }}</div>
+            <div class="col-md-4"><label class="form-label">Rate (Rs.) *</label>{{ form.rate }}</div>
+            <div class="col-md-4"><label class="form-label">Transport Cost</label>{{ form.transport_cost }}</div>
+            <div class="col-md-4"><label class="form-label">Total Bill *</label>{{ form.total_bill }}</div>
+            <div class="col-md-4"><label class="form-label">Payment Method</label>{{ form.payment_method }}</div>
+            <div class="col-md-4"><label class="form-label">Cheque Number</label>{{ form.cheque_number }}</div>
+            <div class="col-md-4"><label class="form-label">Remaining</label>{{ form.remaining_amount }}</div>
+            <div class="col-12"><label class="form-label">Notes</label>{{ form.notes }}</div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary px-4">Save Sale</button>
+            <a href="{% url "sale_list" %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

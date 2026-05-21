@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Buyers{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item"><a href="{% url "dashboard" %}">Dashboard</a></li><li class="breadcrumb-item active">Buyers</li>{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h4><i class="bi bi-people me-2" style="color:#1565c0;"></i>Buyers</h4>
+    <a href="{% url "buyer_add" %}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Add Buyer</a>
+</div>
+<div class="form-card mb-3 py-3">
+    <form method="GET" class="d-flex gap-2">
+        <input type="text" name="search" class="form-control" placeholder="Search buyer..." value="{{ search_query }}">
+        <button type="submit" class="btn btn-primary px-4">Search</button>
+        {% if search_query %}<a href="{% url "buyer_list" %}" class="btn btn-outline-secondary">Clear</a>{% endif %}
+    </form>
+</div>
+<div class="data-table">
+    <table class="table table-hover">
+        <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Shop/Company</th><th>Address</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for b in buyers %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td class="fw-semibold">{{ b.name }}</td>
+            <td>{{ b.phone }}</td>
+            <td>{{ b.shop_company_name|default:"-" }}</td>
+            <td>{{ b.address|truncatechars:30|default:"-" }}</td>
+            <td>
+                <a href="{% url "buyer_detail" b.pk %}" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i></a>
+                <a href="{% url "buyer_edit" b.pk %}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                <a href="{% url "buyer_delete" b.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center text-muted py-4">No buyers found. <a href="{% url "buyer_add" %}">Add one</a></td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

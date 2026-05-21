@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item active">Dashboard</li>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h4><i class="bi bi-speedometer2 me-2 text-success"></i>Business Dashboard</h4>
+    <span class="text-muted small">Overview of your timber business</span>
+</div>
+
+<!-- Stats Row 1 -->
+<div class="row g-3 mb-4">
+    <div class="col-xl-3 col-md-4 col-6">
+        <div class="stat-card">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon" style="background:#e8f5e5;color:#2d5a27"><i class="bi bi-truck"></i></div>
+                <div>
+                    <div class="stat-value">{{ total_sellers }}</div>
+                    <div class="stat-label">Total Sellers</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-4 col-6">
+        <div class="stat-card">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon" style="background:#e3f2fd;color:#1565c0"><i class="bi bi-people"></i></div>
+                <div>
+                    <div class="stat-value">{{ total_buyers }}</div>
+                    <div class="stat-label">Total Buyers</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-4 col-6">
+        <div class="stat-card">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon" style="background:#fce4ec;color:#c62828"><i class="bi bi-person-gear"></i></div>
+                <div>
+                    <div class="stat-value">{{ total_workers }}</div>
+                    <div class="stat-label">Total Workers</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-4 col-6">
+        <div class="stat-card">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon" style="background:#fff8e1;color:#e65100"><i class="bi bi-receipt"></i></div>
+                <div>
+                    <div class="stat-value">{{ total_expenses }}</div>
+                    <div class="stat-label">Expenses</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Financial Stats -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card" style="border-left: 4px solid #2d5a27;">
+            <div class="stat-label mb-1">Total Purchases</div>
+            <div class="stat-value text-success">Rs. {{ total_purchase_amount|floatformat:0 }}</div>
+            <small class="text-muted">{{ total_purchases }} entries</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card" style="border-left: 4px solid #1565c0;">
+            <div class="stat-label mb-1">Total Sales</div>
+            <div class="stat-value" style="color:#1565c0;">Rs. {{ total_sales_amount|floatformat:0 }}</div>
+            <small class="text-muted">{{ total_sales }} entries</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card" style="border-left: 4px solid #e65100;">
+            <div class="stat-label mb-1">Total Expenses</div>
+            <div class="stat-value" style="color:#e65100;">Rs. {{ total_expense_amount|floatformat:0 }}</div>
+            <small class="text-muted">{{ total_expenses }} entries</small>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="data-table">
+            <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-box-arrow-in-down me-2 text-success"></i>Recent Purchases</h6>
+                <a href="{% url "purchase_list" %}" class="btn btn-sm btn-outline-success">View All</a>
+            </div>
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr><th>Date</th><th>Seller</th><th>Wood</th><th>Amount</th></tr>
+                </thead>
+                <tbody>
+                    {% for p in recent_purchases %}
+                    <tr>
+                        <td>{{ p.date }}</td>
+                        <td>{{ p.seller.name }}</td>
+                        <td>{{ p.wood_type }}</td>
+                        <td class="text-success fw-bold">Rs.{{ p.total_amount }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted py-3">No purchases yet</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="data-table">
+            <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-box-arrow-up me-2" style="color:#1565c0"></i>Recent Sales</h6>
+                <a href="{% url "sale_list" %}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr><th>Date</th><th>Buyer</th><th>Product</th><th>Amount</th></tr>
+                </thead>
+                <tbody>
+                    {% for s in recent_sales %}
+                    <tr>
+                        <td>{{ s.date }}</td>
+                        <td>{{ s.buyer.name }}</td>
+                        <td>{{ s.product_name }}</td>
+                        <td class="fw-bold" style="color:#1565c0;">Rs.{{ s.total_bill }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted py-3">No sales yet</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

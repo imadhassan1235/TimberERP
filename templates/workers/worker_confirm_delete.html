@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Delete Worker{% endblock %}
+{% block content %}
+<div class="form-card" style="max-width:480px;margin:auto;">
+    <h5 class="fw-bold text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Confirm Delete</h5>
+    <p class="mt-3">Delete worker <strong>{{ worker.name }}</strong>?</p>
+    <form method="POST">{% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url "worker_list" %}" class="btn btn-outline-secondary ms-2">Cancel</a>
+    </form>
+</div>
+{% endblock %}

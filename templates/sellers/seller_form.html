@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url "seller_list" %}">Sellers</a></li>
+<li class="breadcrumb-item active">{{ title }}</li>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h4><i class="bi bi-person-plus me-2 text-success"></i>{{ title }}</h4>
+</div>
+<div class="form-card" style="max-width:680px;">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Seller Name *</label>
+                {{ form.name }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Phone Number *</label>
+                {{ form.phone }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">CNIC</label>
+                {{ form.cnic }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Company Name</label>
+                {{ form.company_name }}
+            </div>
+            <div class="col-12">
+                <label class="form-label">Address</label>
+                {{ form.address }}
+            </div>
+        </div>
+        {% if form.errors %}
+        <div class="alert alert-danger mt-3 small">Please fix the errors above.</div>
+        {% endif %}
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary px-4">Save Seller</button>
+            <a href="{% url "seller_list" %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
